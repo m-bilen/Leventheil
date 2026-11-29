@@ -23,6 +23,8 @@
 [ext_resource type="Shader" uid="uid://dik0s44cdsna1" path="res://world/ground_moss.gdshader" id="17_s8tpt"]
 [ext_resource type="Script" uid="uid://b6ggjledfbby" path="res://ui/death_screen.gd" id="22_wc2es"]
 [ext_resource type="Shader" uid="uid://c0x4ukld1kmk3" path="res://ui/death_fade.gdshader" id="23_gk3u8"]
+[ext_resource type="Script" uid="uid://coabuwhvuw5q0" path="res://ui/pause_menu.gd" id="24_sgblq"]
+[ext_resource type="Theme" uid="uid://mo68n2spicdn" path="res://ui/menu_threme.tres" id="25_n7uhj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 size = Vector3(80, 0.5, 80)
@@ -178,6 +180,11 @@ albedo_color = Color(0.2509804, 0.36078432, 0.16862746, 0.2509804)
 albedo_texture = SubResource("GradientTexture2D_nikgi")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sgblq"]
+shader = ExtResource("23_gk3u8")
+shader_parameter/gray = 0.0
+shader_parameter/dark = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n7uhj"]
 shader = ExtResource("23_gk3u8")
 shader_parameter/gray = 0.0
 shader_parameter/dark = 0.0
@@ -547,3 +554,56 @@ press any key.
 "
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=792146809]
+process_mode = 3
+layer = 20
+script = ExtResource("24_sgblq")
+
+[node name="Overlay" type="ColorRect" parent="PauseMenu" unique_id=244327054]
+material = SubResource("ShaderMaterial_n7uhj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("25_n7uhj")
+
+[node name="Menu" type="VBoxContainer" parent="PauseMenu" unique_id=664001890]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("25_n7uhj")
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PauseMenu/Menu" unique_id=1690991437]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Paused
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="PauseMenu/Menu" unique_id=1484350563]
+layout_mode = 2
+text = "Resume
+"
+
+[node name="Restart" type="Button" parent="PauseMenu/Menu" unique_id=272415664]
+layout_mode = 2
+text = "Restart wave
+"
+
+[node name="Quit" type="Button" parent="PauseMenu/Menu" unique_id=1909352961]
+layout_mode = 2
+text = "Quit"
