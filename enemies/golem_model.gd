@@ -44,6 +44,7 @@ var pose_speed = 5.0
 
 @onready var maw: Node3D = $Rig/Maw
 @onready var maw_light: OmniLight3D = $Rig/Maw/MawLight
+@onready var growl_sound: AudioStreamPlayer3D = $GrowlSound
 var breath_time = 0.0
 var tooth_sockets: Array[Node3D] = []
 
@@ -240,3 +241,6 @@ func make_glow_material(shader: Shader) -> ShaderMaterial:
 	material.shader = shader
 	material.set_shader_parameter("noise", glow_noise)
 	return material
+
+func growl() -> void:
+	growl_sound.play()
