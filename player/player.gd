@@ -60,6 +60,7 @@ const DASH_SPEED = 20.0
 const DASH_TIME = 0.2
 const DEATH_SLOWMO = 0.3
 const DEATH_TIME = 2.5
+const BODY_HEIGHT = 1.7
 var is_dashing = false 
 var dash_timer = 0.0
 var dash_direction = Vector3.ZERO
@@ -73,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 	if Input.is_key_pressed(KEY_K):
-		start_ragdoll(Vector3(0, 2, -3))
+		start_ragdoll(Vector3(0, 0, -4), 1.0)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
@@ -332,7 +333,7 @@ func knockback(impulse: Vector3) -> void:
 	velocity.y = 3.0
 	knockback_timer = KNOCKBACK_TIME
 
-func start_ragdoll(impulse: Vector3) -> void:
+func start_ragdoll(push: Vector3, lift: float) -> void:
 	is_dead = true
 	anim.stop()
 	model.scale = Vector3.ONE
@@ -341,22 +342,21 @@ func start_ragdoll(impulse: Vector3) -> void:
 	await get_tree().physics_frame
 	for bone in ragdoll.get_children():
 		if bone is PhysicalBone3D:
-			bone.apply_central_impulse(impulse)
+			var height = clamp((bone.global_position.y - global_position.y) / BODY_HEIGHT, 0.0, 1.0)
+			bone.apply_central_impulse(push * height + Vector3.UP * lift * (1.2 - height))
 
 func die(source: Node3D) -> void:
-	start_ragdoll(get_death_impulse(source))
+	var push = Vector3.ZERO
+	var lift = 2.0
+	if source:
+		var away = global_position - source.global_position
+		away.y = 0
+		push = away.normalized() * (source.kill_push if "kill_push" in source else 3.0)
+		lift = source.kill_lift if "kill_lift" in source else 1.0
+	start_ragdoll(push, lift)
 	Events.player_died.emit()
 	Events.camera_focus_requested.emit(global_position, DEATH_TIME)
 	Engine.time_scale = DEATH_SLOWMO
 	await get_tree().create_timer(DEATH_TIME, true, false, true).timeout
 	Engine.time_scale = 1.0
 	get_tree().reload_current_scene()
-
-func get_death_impulse(source: Node3D) -> Vector3:
-	if source == null:
-		return Vector3.UP * 2.0
-	var away = global_position - source.global_position
-	away.y = 0
-	var push: float = source.kill_push if "kill_push" in source else 3.0
-	var lift: float = source.kill_lift if "kill_lift" in source else 1.0
-	return away.normalized() * push + Vector3.UP * lift
