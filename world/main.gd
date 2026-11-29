@@ -23,7 +23,10 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	Events.enemy_died.connect(_on_enemy_died)
 	wave_index = GameState.current_wave
-	start_wave()
+	if GameState.in_menu:
+		Events.game_started.connect(start_wave, CONNECT_ONE_SHOT)
+	else:
+		start_wave()
 func start_wave() -> void:
 	GameState.current_wave = wave_index
 	Events.wave_started.emit(wave_index + 1)

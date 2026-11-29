@@ -25,6 +25,7 @@
 [ext_resource type="Shader" uid="uid://c0x4ukld1kmk3" path="res://ui/death_fade.gdshader" id="23_gk3u8"]
 [ext_resource type="Script" uid="uid://coabuwhvuw5q0" path="res://ui/pause_menu.gd" id="24_sgblq"]
 [ext_resource type="Theme" uid="uid://mo68n2spicdn" path="res://ui/menu_threme.tres" id="25_n7uhj"]
+[ext_resource type="Script" uid="uid://t3hup0lvdie6" path="res://ui/main_menu.gd" id="26_8l5dh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 size = Vector3(80, 0.5, 80)
@@ -606,4 +607,45 @@ text = "Restart wave
 
 [node name="Quit" type="Button" parent="PauseMenu/Menu" unique_id=1909352961]
 layout_mode = 2
-text = "Quit"
+text = "Main menu
+"
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1087994539]
+layer = 15
+script = ExtResource("26_8l5dh")
+
+[node name="Menu" type="VBoxContainer" parent="MainMenu" unique_id=336901866]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("25_n7uhj")
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="MainMenu/Menu" unique_id=614707159]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Leventheil"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="MainMenu/Menu" unique_id=1064997695]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Play" type="Button" parent="MainMenu/Menu" unique_id=1740461173]
+layout_mode = 2
+text = "Play
+"
+
+[node name="Quit" type="Button" parent="MainMenu/Menu" unique_id=596904404]
+layout_mode = 2
+text = "Quit
+"

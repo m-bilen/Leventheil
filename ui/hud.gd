@@ -26,6 +26,8 @@ func _ready() -> void:
 	Events.stance_changed.connect(_on_stance_changed)
 	Events.boss_state_changed.connect(_on_boss_state_changed)
 	vine_icon.visible = false
+	visible = not GameState.in_menu
+	Events.game_started.connect(show)
 
 func _on_player_health_changed(health: int, max_health: int) -> void:
 	while health_row.get_child_count() < max_health:

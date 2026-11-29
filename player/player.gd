@@ -73,6 +73,9 @@ var is_dead = false
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if GameState.in_menu:
+		play_anim(ANIM_IDLE)
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if is_on_floor() and Input.is_action_just_pressed("jump"):

@@ -33,3 +33,5 @@ signal boss_state_changed(remaining: int, total: int, rage: float)
 signal dash_hit_landed(target: Node3D)
 @warning_ignore("unused_signal")
 signal player_died(brutal: bool)
+@warning_ignore("unused_signal")
+signal game_started
