@@ -40,6 +40,7 @@ func _ready() -> void:
 	Events.enemy_died.connect(_on_enemy_died)
 	get_parent().finisher_landed.connect(_on_finisher_landed)
 	get_parent().attack_landed.connect(_on_attack_landed)
+	Events.player_died.connect(_on_player_died)
 	spike_material.emission_energy_multiplier = GLOW_IDLE
 	Events.stance_changed.emit.call_deferred(is_active)
 func _on_dash_started() -> void:
@@ -133,7 +134,6 @@ func _physics_process(_delta: float) -> void:
 			enemies_hit.append(enemy)
 			Events.dash_hit_landed.emit(enemy)
 			enemy.take_damage(dash_damage)
-			enemy.take_damage(dash_damage)
 			hit_this_frame = true
 			if enemy.has_method("stops_dash_chain") and enemy.stops_dash_chain():
 				chain_stopped = true
@@ -193,3 +193,9 @@ func _on_attack_landed(target: Node3D) -> void:
 
 func _on_vine_trap_sprung(_point: Vector3, _caught: int) -> void:
 	gain_spikes(1)
+
+func _on_player_died() -> void:
+	is_spinning = false
+	for spike in get_children():
+		var tween = spike.create_tween()
+		tween.tween_property(spike, "position:y", 0.05, 0.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)

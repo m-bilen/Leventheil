@@ -12,6 +12,8 @@ const SEPARATION_STRENGTH = 4.0
 @export var death_sound: AudioStream
 @export var death_scale: float = 1.0
 @export var body_radius: float = 0.4
+@export var kill_push: float = 4.0
+@export var kill_lift: float = 1.0
 
 
 var pull_timer = 0.0

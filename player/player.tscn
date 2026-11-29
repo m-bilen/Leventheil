@@ -325,6 +325,46 @@ shader_parameter/vein_color = Color(0.49, 1, 0.42, 1)
 shader_parameter/vein_width = 0.04
 shader_parameter/vein_energy = 0.6
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s7qer"]
+radius = 0.011920288
+height = 0.11920288
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4c7l"]
+radius = 0.022146225
+height = 0.22146225
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_knn7v"]
+radius = 0.026918953
+height = 0.26918954
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7pqkx"]
+radius = 0.02478951
+height = 0.2478951
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uw77l"]
+radius = 0.026919061
+height = 0.2691906
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rptt4"]
+radius = 0.024821201
+height = 0.24821201
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r7pn3"]
+radius = 0.043286912
+height = 0.4328691
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b8hi5"]
+radius = 0.045713346
+height = 0.45713347
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uvqg"]
+radius = 0.04329481
+height = 0.4329481
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1s1yo"]
+radius = 0.04571431
+height = 0.4571431
+
 [sub_resource type="Animation" id="Animation_7dmix"]
 resource_name = "Take 001"
 length = 9.08
@@ -1582,6 +1622,177 @@ bone_idx = 34
 
 [node name="ThornBlade" parent="Model/Skeleton3D/BoneAttachment3D" unique_id=5397843 instance=ExtResource("7_yllr7")]
 transform = Transform3D(0.99545145, 0.095047414, -0.0065348186, -0.00840994, 0.01934067, -0.99977726, -0.09489988, 0.995285, 0.020052057, 0.032413498, 0.11879468, 0.13106811)
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Model/Skeleton3D" unique_id=1116600191]
+process_mode = 4
+
+[node name="Physical Bone mixamorig5_Hips" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=899369359]
+transform = Transform3D(1, 4.921499e-19, 7.579522e-20, 0, 0.15221381, -0.9883476, -4.979523e-19, 0.9883476, 0.15221381, -2.9907227e-05, 1.0957428, 0.017182833)
+collision_layer = 0
+collision_mask = 4
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3881318e-21, -3.259629e-09, 0.04470115)
+body_offset = Transform3D(1, 4.921499e-19, 7.579522e-20, 0, 0.15221381, -0.9883476, -4.979523e-19, 0.9883476, 0.15221381, 0, 0.044180274, -0.006804129)
+bone_name = "mixamorig5_Hips"
+
+[node name="Physical Bone mixamorig5_Spine1" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1868763593]
+transform = Transform3D(1, 0, 0, 0, 0.15221396, -0.9883476, 0, 0.9883476, 0.15221396, -2.9907227e-05, 1.3019172, -0.0145697845)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8453683e-08, 0.059601426)
+body_offset = Transform3D(1, 0, 0, 0, -5.9604645e-08, -0.99999994, 0, 0.99999994, -5.9604645e-08, 0, 0.059601426, -1.4901161e-08)
+bone_name = "mixamorig5_Spine1"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_Spine1" unique_id=1777782198]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_s7qer")
+
+[node name="Physical Bone mixamorig5_Head" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=916915199]
+transform = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, -2.9907227e-05, 1.6561813, 0.03679786)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0009945668, 0.11023041)
+body_offset = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, 0, 0.09890509, 0.04867768)
+bone_name = "mixamorig5_Head"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_Head" unique_id=1160549621]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_g4c7l")
+
+[node name="Physical Bone mixamorig5_LeftArm" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=626386053]
+transform = Transform3D(-0.018281598, -0.10898287, -0.9938755, -0.15730232, -0.9813487, 0.11050269, -0.9873813, 0.1583591, 0.000797365, 0.3215701, 1.4311733, -0.044891775)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.398217e-08, -1.018283e-07, 0.13459474)
+body_offset = Transform3D(0.9999999, -1.2367964e-06, -3.3993274e-08, 2.7182978e-08, 6.481714e-07, -0.9999999, 1.206994e-06, 1.0000001, 7.565541e-07, -8.940697e-08, 0.13459472, 0)
+bone_name = "mixamorig5_LeftArm"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_LeftArm" unique_id=1531392189]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_knn7v")
+
+[node name="Physical Bone mixamorig5_LeftForeArm" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1099616271]
+transform = Transform3D(0.0668419, 0.025687601, -0.9974329, -0.16618098, -0.98541903, -0.036514636, -0.9838273, 0.16819507, -0.06159848, 0.57889295, 1.4209623, -0.037400622)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.035549e-06, 0.00014252089, 0.12387347)
+body_offset = Transform3D(0.99999976, -2.9802322e-08, -8.940697e-08, -3.7252903e-09, 3.2316893e-07, -0.99999994, 2.9802322e-08, 0.99999994, 4.3120235e-07, 8.046627e-06, 0.12387347, -0.00014257431)
+bone_name = "mixamorig5_LeftForeArm"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_LeftForeArm" unique_id=385868720]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_7pqkx")
+
+[node name="Physical Bone mixamorig5_RightArm" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1370032684]
+transform = Transform3D(-0.020145217, 0.10869097, 0.99387145, 0.15498096, -0.9817179, 0.11050321, 0.9877121, 0.15625726, 0.0029318894, -0.32163006, 1.4311732, -0.043718737)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.666542e-09, -3.956416e-09, 0.13459548)
+body_offset = Transform3D(1, 2.8312206e-07, -2.7241185e-08, -9.313226e-10, 2.264278e-08, -1.0000001, -2.0861626e-07, 0.99999994, 2.9394869e-08, 0, 0.1345955, 0)
+bone_name = "mixamorig5_RightArm"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_RightArm" unique_id=228357806]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_uw77l")
+
+[node name="Physical Bone mixamorig5_RightForeArm" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=357553569]
+transform = Transform3D(0.08457896, -0.022641495, 0.99615955, 0.16573982, -0.9854949, -0.036471248, 0.9825359, 0.168188, -0.079599544, -0.5790298, 1.4208229, -0.034233935)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.641867e-08, -3.5169974e-06, 0.124106035)
+body_offset = Transform3D(1.0000001, -1.1757016e-05, 2.2947788e-06, 2.30968e-06, 4.342757e-06, -1.0000001, 1.1816621e-05, 1.0000001, 4.325062e-06, -2.3841858e-07, 0.12410605, 2.9802322e-06)
+bone_name = "mixamorig5_RightForeArm"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_RightForeArm" unique_id=444992001]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_rptt4")
+
+[node name="Physical Bone mixamorig5_LeftUpLeg" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2030488420]
+transform = Transform3D(-0.997254, -4.7602415e-09, -0.07405774, -0.07401673, -0.033278402, 0.9967016, -0.0024645282, 0.99944615, 0.033187017, 0.1097182, 0.78671825, 0.011583385)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1059572e-05, -3.5110053e-05, 0.21644944)
+body_offset = Transform3D(1, 4.656613e-09, 2.2607855e-07, 2.3628672e-07, 0, -1, -4.656613e-09, 1, -3.7252903e-09, 2.1010637e-05, 0.21644944, 3.511086e-05)
+bone_name = "mixamorig5_LeftUpLeg"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_LeftUpLeg" unique_id=1543796431]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_r7pn3")
+
+[node name="Physical Bone mixamorig5_LeftLeg" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=957327109]
+transform = Transform3D(-0.99497163, -0.00039175016, -0.10015699, -0.100102276, -0.029390162, 0.994543, -0.0033332426, 0.999568, 0.02920316, 0.14865932, 0.34369433, -0.002332124)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2278676e-07, 2.3225397e-05, 0.22856873)
+body_offset = Transform3D(1.0000001, 1.4994293e-07, -6.3629705e-07, -6.405171e-07, -2.5518239e-07, -1.0000001, -1.504086e-07, 1.0000001, -2.5704503e-07, 2.682209e-07, 0.22856876, -2.3166649e-05)
+bone_name = "mixamorig5_LeftLeg"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_LeftLeg" unique_id=1994783893]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_b8hi5")
+
+[node name="Physical Bone mixamorig5_RightUpLeg" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=186696381]
+transform = Transform3D(-0.997255, 2.3634552e-08, 0.074044, 0.073989406, -0.03839175, 0.9965198, 0.002842702, 0.99926275, 0.038286366, -0.10979815, 0.7867321, 0.010285284)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0084096e-10, 1.068567e-07, 0.21647775)
+body_offset = Transform3D(0.9999998, -6.9849193e-10, -1.3897079e-09, 4.656613e-10, -3.1292439e-07, -1, -2.3283064e-10, 1.0000001, -3.1292439e-07, 0, 0.21647775, -3.9115548e-08)
+bone_name = "mixamorig5_RightUpLeg"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_RightUpLeg" unique_id=1282783494]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_2uvqg")
+
+[node name="Physical Bone mixamorig5_RightLeg" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=268697500]
+transform = Transform3D(-0.9949715, 0.0008316789, 0.100155346, 0.100084946, -0.030137543, 0.9945224, 0.003845559, 0.99954545, 0.029902756, -0.14871931, 0.34369493, -0.004837777)
+collision_layer = 0
+collision_mask = 4
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0185846e-07, 2.3126151e-07, 0.22857222)
+body_offset = Transform3D(0.9999999, -2.5541522e-07, 1.1966767e-07, 1.2225064e-07, -1.0095537e-06, -0.9999999, 2.5494955e-07, 1, -1.007691e-06, 7.4505806e-08, 0.22857219, -9.313226e-10)
+bone_name = "mixamorig5_RightLeg"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig5_RightLeg" unique_id=129763177]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_1s1yo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Model" unique_id=164430533]
 root_motion_track = NodePath("Skeleton3D:mixamorig5_Hips")

@@ -109,7 +109,7 @@ func strike() -> void:
 	set_charged(false)
 	attack_timer = ATTACK_COOLDOWN
 	if distance_to_player() < ATTACK_RANGE and player.is_on_floor():
-		player.take_damage(ATTACK_DAMAGE)
+		player.take_damage(ATTACK_DAMAGE, self)
 
 func interrupt() -> void:
 	if windup_timer <= 0.0:

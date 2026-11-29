@@ -4,6 +4,8 @@ extends Area3D
 @export var radius: float = 1.8
 @export var damage: int = 1
 @export var color: Color = Color(0.69, 0.3, 1.0)
+@export var kill_push: float = 1.0
+@export var kill_lift: float = 6.0
 
 var warning_material : ShaderMaterial
 var timer = 0.0
@@ -32,6 +34,6 @@ func erupt() -> void:
 		if body.is_in_group("enemies"):
 			continue
 		if body.has_method("take_damage") and body.is_on_floor():
-			body.take_damage(damage)
+			body.take_damage(damage,self)
 	Events.camera_shake_requested.emit(0.2)
 	queue_free()

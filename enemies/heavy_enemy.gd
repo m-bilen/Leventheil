@@ -233,7 +233,7 @@ func open_parry_window() -> void:
 
 func hit_player() -> void:
 	if distance_to_player() < ATTACK_RANGE:
-		player.take_damage(attack_damage)
+		player.take_damage(attack_damage, self)
 
 
 func spawn_slam_wave() -> void:

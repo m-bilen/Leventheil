@@ -49,6 +49,7 @@ var weight = 0.0
 @onready var anim = $Model/AnimationPlayer
 @onready var dash_sound: AudioStreamPlayer3D = $DashSound
 @onready var hurt_sound: AudioStreamPlayer3D = $HurtSound
+@onready var ragdoll: PhysicalBoneSimulator3D = $Model/Skeleton3D/PhysicalBoneSimulator3D
 var bob_time = 0.0
 var was_on_floor = true 
 const SPEED_LIGHT = 6.0
@@ -57,15 +58,22 @@ const RUN_SPEED_LIGHT = 10.5
 const RUN_SPEED_HEAVY = 7.0
 const DASH_SPEED = 20.0
 const DASH_TIME = 0.2
+const DEATH_SLOWMO = 0.3
+const DEATH_TIME = 2.5
 var is_dashing = false 
 var dash_timer = 0.0
 var dash_direction = Vector3.ZERO
 const DASH_COOLDOWN = 0.8
 var cooldown_timer = 0
+var is_dead = false
 
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	if Input.is_key_pressed(KEY_K):
+		start_ragdoll(Vector3(0, 2, -3))
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
@@ -157,7 +165,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not was_on_floor:
 		model.scale = Vector3(1.3,0.7,1.3)
 	was_on_floor = is_on_floor() 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, source: Node3D = null) -> void:
+	if is_dead:
+		return
 	for child in get_children():
 		if child.has_method("absorb_damage") and child.absorb_damage(amount):
 			Events.camera_shake_requested.emit(0.3)
@@ -168,7 +178,7 @@ func take_damage(amount: int) -> void:
 	Events.player_health_changed.emit(health, MAX_HEALTH)
 	Events.camera_shake_requested.emit(0.6)
 	if health <= 0:
-		get_tree().reload_current_scene.call_deferred()
+		die(source)
 func attack() -> void:
 	var aim = get_aim_direction()
 	if aim != Vector3.ZERO:
@@ -321,3 +331,32 @@ func knockback(impulse: Vector3) -> void:
 	velocity.z = impulse.z
 	velocity.y = 3.0
 	knockback_timer = KNOCKBACK_TIME
+
+func start_ragdoll(impulse: Vector3) -> void:
+	is_dead = true
+	anim.stop()
+	model.scale = Vector3.ONE
+	ragdoll.process_mode = Node.PROCESS_MODE_INHERIT
+	ragdoll.physical_bones_start_simulation()
+	await get_tree().physics_frame
+	for bone in ragdoll.get_children():
+		if bone is PhysicalBone3D:
+			bone.apply_central_impulse(impulse)
+
+func die(source: Node3D) -> void:
+	start_ragdoll(get_death_impulse(source))
+	Events.player_died.emit()
+	Events.camera_focus_requested.emit(global_position, DEATH_TIME)
+	Engine.time_scale = DEATH_SLOWMO
+	await get_tree().create_timer(DEATH_TIME, true, false, true).timeout
+	Engine.time_scale = 1.0
+	get_tree().reload_current_scene()
+
+func get_death_impulse(source: Node3D) -> Vector3:
+	if source == null:
+		return Vector3.UP * 2.0
+	var away = global_position - source.global_position
+	away.y = 0
+	var push: float = source.kill_push if "kill_push" in source else 3.0
+	var lift: float = source.kill_lift if "kill_lift" in source else 1.0
+	return away.normalized() * push + Vector3.UP * lift
