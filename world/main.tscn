@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://coabuwhvuw5q0" path="res://ui/pause_menu.gd" id="24_sgblq"]
 [ext_resource type="Theme" uid="uid://mo68n2spicdn" path="res://ui/menu_threme.tres" id="25_n7uhj"]
 [ext_resource type="Script" uid="uid://t3hup0lvdie6" path="res://ui/main_menu.gd" id="26_8l5dh"]
+[ext_resource type="Shader" uid="uid://btln5jaw246sm" path="res://ui/menu_panel.gdshader" id="27_6lvsd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 size = Vector3(80, 0.5, 80)
@@ -190,6 +191,9 @@ shader = ExtResource("23_gk3u8")
 shader_parameter/gray = 0.0
 shader_parameter/dark = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7udvg"]
+shader = ExtResource("27_6lvsd")
+
 [node name="Node3D" type="Node3D" unique_id=301908995]
 script = ExtResource("1_spvjk")
 
@@ -201,13 +205,14 @@ shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 50.0
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=490802686 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261824, 0, -0.42261824, 0.9063077, 0, 2.5, 6)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=490802686 node_paths=PackedStringArray("target", "menu_camera")]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 2.5, 6)
 script = ExtResource("2_cmo1i")
 target = NodePath("../Player")
+menu_camera = NodePath("../MenuCamera")
 
 [node name="Player" parent="." unique_id=1820987218 instance=ExtResource("3_i1eo7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001450004, 0.26006627, 0.017238863)
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=413776213]
 collision_layer = 4
@@ -615,16 +620,16 @@ layer = 15
 script = ExtResource("26_8l5dh")
 
 [node name="Menu" type="VBoxContainer" parent="MainMenu" unique_id=336901866]
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
+offset_left = -520.0
+offset_top = -150.0
+offset_right = -90.0
+offset_bottom = 150.0
+grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("25_n7uhj")
 theme_override_constants/separation = 16
@@ -633,7 +638,7 @@ theme_override_constants/separation = 16
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
 text = "Leventheil"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="MainMenu/Menu" unique_id=1064997695]
@@ -649,3 +654,16 @@ text = "Play
 layout_mode = 2
 text = "Quit
 "
+
+[node name="Panel" type="ColorRect" parent="MainMenu" unique_id=2076702395]
+material = SubResource("ShaderMaterial_7udvg")
+offset_left = 499.0
+offset_top = 487.0
+offset_right = 653.0
+offset_bottom = 487.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuCamera" type="Camera3D" parent="." unique_id=1790778736]
+transform = Transform3D(0.94177663, -0.15080546, 0.30052373, 0, 0.8937796, 0.4485065, -0.3362392, -0.4223929, 0.8417407, 1.1849504, 2.162024, 4.359089)

@@ -1,17 +1,13 @@
 extends Camera3D
 @export var target: Node3D
+@export var menu_camera: Camera3D
 const FOLLOW_SPEED = 5.0
 const FOCUS_FOV_DROP = 25.0
 const ZOOM_IN_TIME = 0.12
 const ZOOM_OUT_TIME = 0.35
-const ORBIT_RADIUS = 9.0
-const ORBIT_HEIGHT = 3.0
-const ORBIT_SPEED = 0.08
-const ORBIT_LOOK = Vector3(0, 1, 0)
 const INTRO_TIME = 2.5
 
 var base_basis: Basis
-var orbit_angle = 0.0
 var intro_from: Transform3D
 var intro_t = 1.0
 var fov_tween: Tween
@@ -23,6 +19,7 @@ var focus_point = Vector3.ZERO
 var is_focusing = false
 
 func _ready() -> void:
+	base_basis = global_basis
 	base_fov = fov
 	offset = global_position - target.global_position
 	follow_position = global_position
@@ -32,9 +29,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if GameState.in_menu:
-		orbit_angle += ORBIT_SPEED * delta
-		global_position = Vector3(cos(orbit_angle) * ORBIT_RADIUS, ORBIT_HEIGHT, sin(orbit_angle) * ORBIT_RADIUS)
-		look_at(ORBIT_LOOK)
+		global_transform = menu_camera.global_transform
 		return
 	var anchor = focus_point if is_focusing else target.global_position
 	var step = delta
