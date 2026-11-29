@@ -11,6 +11,8 @@ var can_restart = false
 
 func _ready() -> void:
 	visible = false
+	overlay.material.set_shader_parameter("gray", 0.0)
+	overlay.material.set_shader_parameter("dark", 0.0)
 	label.visible = false
 	Events.player_died.connect(_on_player_died)
 
