@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://80cruu7qtrv2" path="res://enemies/heavy_enemy.gd" id="1_0bnu1"]
 [ext_resource type="PackedScene" uid="uid://c5g2oh1hvui25" path="res://enemies/boss_model.tscn" id="2_a60ye"]
+[ext_resource type="AudioStream" uid="uid://durhup5aubite" path="res://audio/SFX/golem/golem_deflect_C.wav" id="2_nbsx1"]
+[ext_resource type="AudioStream" uid="uid://dtxa245mt53w3" path="res://audio/SFX/golem/golem_deflect_D.wav" id="3_85rbr"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ny027"]
+random_pitch = 1.0905077
+streams_count = 2
+stream_0/stream = ExtResource("2_nbsx1")
+stream_1/stream = ExtResource("3_85rbr")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
 size = Vector3(2.4, 2.6, 2.4)
@@ -24,6 +32,7 @@ escalation_double = Array[float]([0.0, 0.0, 0.2, 0.35, 0.5])
 max_health = 30
 pullable = false
 spirit = 3
+hit_sound = SubResource("AudioStreamRandomizer_ny027")
 death_scale = 2.5
 body_radius = 1.2
 

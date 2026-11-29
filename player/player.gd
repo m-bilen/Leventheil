@@ -48,6 +48,7 @@ var weight = 0.0
 @onready var attack_area = $Model/AttackArea
 @onready var anim = $Model/AnimationPlayer
 @onready var dash_sound: AudioStreamPlayer3D = $DashSound
+@onready var hurt_sound: AudioStreamPlayer3D = $HurtSound
 var bob_time = 0.0
 var was_on_floor = true 
 const SPEED_LIGHT = 6.0
@@ -163,6 +164,7 @@ func take_damage(amount: int) -> void:
 			Events.player_shielded.emit()
 			return
 	health -= amount
+	hurt_sound.play()
 	Events.player_health_changed.emit(health, MAX_HEALTH)
 	Events.camera_shake_requested.emit(0.6)
 	if health <= 0:

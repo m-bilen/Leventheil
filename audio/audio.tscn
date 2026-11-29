@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hgciigulfoup"]
 
 [ext_resource type="Script" uid="uid://cxvror4lgwlgm" path="res://audio/audio.gd" id="1_rqear"]
-[ext_resource type="AudioStream" uid="uid://cqjmfhhysefhi" path="res://audio/SFX/parry_12_bright.wav" id="2_vnuy2"]
+[ext_resource type="AudioStream" uid="uid://cqjmfhhysefhi" path="res://audio/SFX/parry/parry_12_bright.wav" id="2_vnuy2"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5tuxm"]
 random_pitch = 1.0594631

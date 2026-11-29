@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c2sef6ht4tdnm"
-path="res://.godot/imported/dash.wav-9f7d7a5288f461ad78df468977ebb071.sample"
+uid="uid://cfxsyrvskmpys"
+path="res://.godot/imported/hurt_01.wav-9ae5ab9806f88513f8dd5e8df2b76092.sample"
 
 [deps]
 
-source_file="res://audio/SFX/kokcuk/dash.wav"
-dest_files=["res://.godot/imported/dash.wav-9f7d7a5288f461ad78df468977ebb071.sample"]
+source_file="res://audio/player/hurt_01.wav"
+dest_files=["res://.godot/imported/hurt_01.wav-9ae5ab9806f88513f8dd5e8df2b76092.sample"]
 
 [params]
 

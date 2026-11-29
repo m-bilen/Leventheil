@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://b1dga0mimfern"]
 
 [ext_resource type="Script" uid="uid://80cruu7qtrv2" path="res://enemies/heavy_enemy.gd" id="1_f5y7r"]
+[ext_resource type="AudioStream" uid="uid://durhup5aubite" path="res://audio/SFX/golem/golem_deflect_C.wav" id="2_5qsfq"]
 [ext_resource type="PackedScene" uid="uid://b7i104umb38i5" path="res://enemies/golem_model.tscn" id="2_10jjb"]
+[ext_resource type="AudioStream" uid="uid://dtxa245mt53w3" path="res://audio/SFX/golem/golem_deflect_D.wav" id="3_tbdrm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mrpp6"]
+random_pitch = 1.0905077
+streams_count = 2
+stream_0/stream = ExtResource("2_5qsfq")
+stream_1/stream = ExtResource("3_tbdrm")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
 size = Vector3(2.4, 2.6, 2.4)
@@ -16,6 +24,7 @@ can_push = true
 slam_chance = 0.35
 max_health = 30
 spirit = 2
+hit_sound = SubResource("AudioStreamRandomizer_mrpp6")
 death_scale = 1.8
 body_radius = 1.2
 

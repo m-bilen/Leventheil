@@ -20,6 +20,9 @@
 [ext_resource type="AudioStream" uid="uid://dj45kudyucvwg" path="res://audio/SFX/dash/dash_spin_02.wav" id="18_x7c3f"]
 [ext_resource type="AudioStream" uid="uid://cj5mchf3g16q0" path="res://audio/SFX/dash/dash_spin_03.wav" id="19_bjvpn"]
 [ext_resource type="AudioStream" uid="uid://c2yvkialk4b6l" path="res://audio/SFX/dash/dash_spin_04.wav" id="20_s7qer"]
+[ext_resource type="AudioStream" uid="uid://cfxsyrvskmpys" path="res://audio/player/hurt_01.wav" id="21_s7qer"]
+[ext_resource type="AudioStream" uid="uid://namc8ph3sw2f" path="res://audio/player/hurt_02.wav" id="22_g4c7l"]
+[ext_resource type="AudioStream" uid="uid://bdk1hxlbgshj2" path="res://audio/player/hurt_03.wav" id="23_knn7v"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hqtel"]
 
@@ -1089,6 +1092,13 @@ stream_1/stream = ExtResource("18_x7c3f")
 stream_2/stream = ExtResource("19_bjvpn")
 stream_3/stream = ExtResource("20_s7qer")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7pqkx"]
+random_pitch = 1.0594631
+streams_count = 3
+stream_0/stream = ExtResource("21_s7qer")
+stream_1/stream = ExtResource("22_g4c7l")
+stream_2/stream = ExtResource("23_knn7v")
+
 [node name="Player" type="CharacterBody3D" unique_id=1820987218]
 collision_mask = 6
 script = ExtResource("1_onrkg")
@@ -1604,3 +1614,7 @@ omni_attenuation = 1.5
 stream = SubResource("AudioStreamRandomizer_e7oew")
 volume_db = -6.0
 bus = &"SFX"
+
+[node name="HurtSound" type="AudioStreamPlayer3D" parent="." unique_id=1573088351]
+stream = SubResource("AudioStreamRandomizer_7pqkx")
+volume_db = -3.0
