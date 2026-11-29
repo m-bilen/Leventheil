@@ -692,6 +692,7 @@ transform = Transform3D(0.898794, 0, -0.43837112, 0, 1, 0, 0.43837112, 0, 0.8987
 [node name="VictoryScreen" type="CanvasLayer" parent="." unique_id=718978490]
 layer = 10
 script = ExtResource("30_w6b5a")
+mushroom_mesh = ExtResource("10_qnd6n")
 
 [node name="Overlay" type="ColorRect" parent="VictoryScreen" unique_id=664298790]
 material = SubResource("ShaderMaterial_dxnsj")

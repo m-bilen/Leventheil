@@ -1,12 +1,21 @@
 extends CanvasLayer
 
+
 const TEXT_DELAY = 3.0
 const FADE_TIME = 2.5
 const INPUT_GRACE = 1.5
+const GLOW_BASE = 0.8
+const GLOW_PEAK = 3.5
+const GLOW_RISE = 2.0
+const GLOW_FALL = 3.0
 
 @onready var overlay: ColorRect = $Overlay
 @onready var content: VBoxContainer = $Content
 @onready var stats: Label = $Content/Stats
+
+@export var mushroom_mesh: Mesh
+
+var cap_material: StandardMaterial3D
 
 var can_continue = false
 
@@ -16,6 +25,8 @@ func _ready() -> void:
 	overlay.material.set_shader_parameter("gray", 0.0)
 	overlay.material.set_shader_parameter("dark", 0.0)
 	Events.game_won.connect(_on_game_won)
+	cap_material = mushroom_mesh.surface_get_material(1)
+	cap_material.emission_energy_multiplier = GLOW_BASE
 
 func _on_game_won() -> void:
 	visible = true
@@ -26,6 +37,10 @@ func _on_game_won() -> void:
 	tween.parallel().tween_property(content, "modulate:a", 1.0, FADE_TIME)
 	tween.tween_interval(INPUT_GRACE)
 	tween.tween_callback(enable_continue)
+	var glow = create_tween()
+	glow.tween_interval(TEXT_DELAY)
+	glow.tween_property(cap_material, "emission_energy_multiplier", GLOW_PEAK, GLOW_RISE).set_trans(Tween.TRANS_SINE)
+	glow.tween_property(cap_material, "emission_energy_multiplier", GLOW_BASE, GLOW_FALL).set_trans(Tween.TRANS_SINE)
 
 func enable_continue() -> void:
 	can_continue = true
