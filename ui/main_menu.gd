@@ -12,5 +12,6 @@ func _ready() -> void:
 
 func _on_play() -> void:
 	GameState.in_menu = false
+	GameState.reset_run()
 	hide()
 	Events.game_started.emit()

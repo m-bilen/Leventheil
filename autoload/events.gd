@@ -35,3 +35,5 @@ signal dash_hit_landed(target: Node3D)
 signal player_died(brutal: bool)
 @warning_ignore("unused_signal")
 signal game_started
+@warning_ignore("unused_signal")
+signal game_won

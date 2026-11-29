@@ -31,6 +31,7 @@ const DASH_CHAIN_MARGIN = 0.05
 const KNOCKBACK_DECEL = 30.0
 const KNOCKBACK_TIME = 0.4
 
+var is_won = false
 var knockback_timer = 0.0
 var swap_lock_timer = 0.0
 var swap_cooldown_timer = 0.0
@@ -73,7 +74,7 @@ var is_dead = false
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-	if GameState.in_menu:
+	if GameState.in_menu or is_won:
 		play_anim(ANIM_IDLE)
 		return
 	if not is_on_floor():
@@ -293,13 +294,18 @@ func finisher(target) -> void:
 		finisher_landed.emit()
 func get_weight_ratio() -> float:
 	return clamp(weight / MAX_WEIGHT, 0.0, 1.0)
+
 func _ready() -> void:
 	add_to_group("player")
 	Events.player_health_changed.emit.call_deferred(health, MAX_HEALTH)
 	Events.wave_started.connect(_on_wave_started)
+	Events.game_won.connect(_on_game_won)
+
+
 func _on_wave_started(_number: int) -> void:
 	health = MAX_HEALTH 
 	Events.player_health_changed.emit(health, MAX_HEALTH)
+
 func can_parry() -> bool:
 	for child in get_children():
 		if child.has_method("enables_parry") and child.enables_parry():
@@ -347,6 +353,7 @@ func start_ragdoll(push: Vector3, lift: float) -> void:
 			bone.apply_central_impulse(push * height + Vector3.UP * lift * (1.2 - height))
 
 func die(source: Node3D) -> void:
+	GameState.deaths += 1
 	var push = Vector3.ZERO
 	var lift = 2.0
 	if source:
@@ -360,3 +367,6 @@ func die(source: Node3D) -> void:
 	Events.camera_focus_requested.emit(global_position, DEATH_TIME)
 	Events.camera_shake_requested.emit(1.0 if brutal else 0.3)
 	Engine.time_scale = DEATH_SLOWMO
+
+func _on_game_won() -> void:
+	is_won = true

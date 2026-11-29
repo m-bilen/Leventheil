@@ -8,6 +8,7 @@ const FIRST_SPAWN_DELAY = 1.5
 const WAVE_BREAK = 4.0
 const MIN_SPAWN_DISTANCE = 7.0
 const SPAWN_ATTEMPTS = 10
+const VICTORY_DELAY = 1.5
 const WAVES = [
 	{"basic": 5, "heavy": 0, "interval": 1.2},
 	{"basic": 12, "heavy": 0, "interval": 0.6},
@@ -19,6 +20,7 @@ var wave_index = 0
 var spawn_queue: Array = []
 var spawn_timer = 0.0
 var enemies_alive = 0
+var won = false
 
 func _ready() -> void:
 	Engine.time_scale = 1.0
@@ -49,6 +51,8 @@ func start_wave() -> void:
 		spawn_queue.append(BossScene)
 	spawn_timer = FIRST_SPAWN_DELAY
 func _process(delta: float) -> void:
+	if not GameState.in_menu and not won:
+		GameState.run_time += delta
 	if spawn_queue.is_empty():
 		return
 	spawn_timer -= delta
@@ -67,6 +71,9 @@ func _on_enemy_died(_enemy: Node3D) -> void:
 func wave_cleared() -> void: 
 	wave_index += 1
 	if wave_index >= WAVES.size():
+		won = true
+		await get_tree().create_timer(VICTORY_DELAY).timeout
+		Events.game_won.emit()
 		return
 	await get_tree().create_timer(WAVE_BREAK).timeout
 	start_wave()

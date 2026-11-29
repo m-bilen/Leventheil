@@ -6,7 +6,12 @@ const FOCUS_FOV_DROP = 25.0
 const ZOOM_IN_TIME = 0.12
 const ZOOM_OUT_TIME = 0.35
 const INTRO_TIME = 2.5
+const OUTRO_TIME = 6.0
+const OUTRO_OFFSET = Vector3(0, 9, 11)
 
+var outro_from: Transform3D
+var outro_to: Transform3D
+var outro_t = -1.0
 var base_basis: Basis
 var intro_from: Transform3D
 var intro_t = 1.0
@@ -26,8 +31,13 @@ func _ready() -> void:
 	Events.camera_shake_requested.connect(shake)
 	Events.camera_focus_requested.connect(focus_zoom)
 	Events.game_started.connect(start_intro)
+	Events.game_won.connect(start_outro)
 
 func _process(delta: float) -> void:
+	if outro_t >= 0.0:
+		outro_t = min(outro_t + delta / OUTRO_TIME, 1.0)
+		global_transform = outro_from.interpolate_with(outro_to, smoothstep(0.0, 1.0, outro_t))
+		return
 	if GameState.in_menu:
 		var t = Time.get_ticks_msec() / 1000.0
 		var sway = Vector3(sin(t * 0.3) * 0.08, sin(t * 0.47) * 0.05, 0.0)
@@ -72,3 +82,9 @@ func start_intro() -> void:
 	intro_from = global_transform
 	intro_t = 0.0
 	follow_position = target.global_position + offset
+
+func start_outro() -> void:
+	var center = target.global_position
+	outro_from = global_transform
+	outro_to = Transform3D(Basis(), center + OUTRO_OFFSET).looking_at(center)
+	outro_t = 0.0
