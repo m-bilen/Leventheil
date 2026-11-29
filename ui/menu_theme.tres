@@ -1,0 +1,14 @@
+[gd_resource type="Theme" format=3 uid="uid://mo68n2spicdn"]
+
+[ext_resource type="FontFile" uid="uid://cm1q8fcp7okux" path="res://ui/fonts/IMFellEnglish-Regular.ttf" id="1_3ymh7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ena0y"]
+
+[resource]
+default_font = ExtResource("1_3ymh7")
+default_font_size = 28
+Button/colors/font_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_ena0y")

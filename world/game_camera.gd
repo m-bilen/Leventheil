@@ -29,7 +29,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if GameState.in_menu:
-		global_transform = menu_camera.global_transform
+		var t = Time.get_ticks_msec() / 1000.0
+		var sway = Vector3(sin(t * 0.3) * 0.08, sin(t * 0.47) * 0.05, 0.0)
+		global_transform = menu_camera.global_transform.translated_local(sway)
 		return
 	var anchor = focus_point if is_focusing else target.global_position
 	var step = delta

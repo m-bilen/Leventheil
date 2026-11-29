@@ -1,7 +1,0 @@
-[gd_resource type="Theme" format=3 uid="uid://mo68n2spicdn"]
-
-[ext_resource type="FontFile" uid="uid://cm1q8fcp7okux" path="res://ui/fonts/IMFellEnglish-Regular.ttf" id="1_g3n1a"]
-
-[resource]
-default_font = ExtResource("1_g3n1a")
-default_font_size = 28
