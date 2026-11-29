@@ -21,6 +21,8 @@
 [ext_resource type="Shader" uid="uid://b4okrawt36njl" path="res://world/damage_vignette.gdshader" id="16_h1iki"]
 [ext_resource type="Script" uid="uid://dgqsyyswujtia" path="res://world/damage_vignette.gd" id="17_nikgi"]
 [ext_resource type="Shader" uid="uid://dik0s44cdsna1" path="res://world/ground_moss.gdshader" id="17_s8tpt"]
+[ext_resource type="Script" uid="uid://b6ggjledfbby" path="res://ui/death_screen.gd" id="22_wc2es"]
+[ext_resource type="Shader" uid="uid://c0x4ukld1kmk3" path="res://ui/death_fade.gdshader" id="23_gk3u8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 size = Vector3(80, 0.5, 80)
@@ -174,6 +176,11 @@ fill_to = Vector2(1, 0.5)
 transparency = 1
 albedo_color = Color(0.2509804, 0.36078432, 0.16862746, 0.2509804)
 albedo_texture = SubResource("GradientTexture2D_nikgi")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sgblq"]
+shader = ExtResource("23_gk3u8")
+shader_parameter/gray = 0.0
+shader_parameter/dark = 0.0
 
 [node name="Node3D" type="Node3D" unique_id=301908995]
 script = ExtResource("1_spvjk")
@@ -512,3 +519,31 @@ max_scale = 1.6
 max_tilt = 0.15
 y_offset = 0.255
 scatter_seed = 15.0
+
+[node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1528326144]
+layer = 10
+script = ExtResource("22_wc2es")
+
+[node name="Overlay" type="ColorRect" parent="DeathScreen" unique_id=2096639730]
+material = SubResource("ShaderMaterial_sgblq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="DeathScreen" unique_id=483975336]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "You fell.
+
+press any key.
+"
+horizontal_alignment = 1
+vertical_alignment = 1

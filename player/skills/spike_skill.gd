@@ -194,7 +194,7 @@ func _on_attack_landed(target: Node3D) -> void:
 func _on_vine_trap_sprung(_point: Vector3, _caught: int) -> void:
 	gain_spikes(1)
 
-func _on_player_died() -> void:
+func _on_player_died(_brutal: bool) -> void:
 	is_spinning = false
 	for spike in get_children():
 		var tween = spike.create_tween()

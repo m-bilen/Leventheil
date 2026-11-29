@@ -354,9 +354,8 @@ func die(source: Node3D) -> void:
 		push = away.normalized() * (source.kill_push if "kill_push" in source else 3.0)
 		lift = source.kill_lift if "kill_lift" in source else 1.0
 	start_ragdoll(push, lift)
-	Events.player_died.emit()
+	var brutal = source != null and source.get("is_boss") == true
+	Events.player_died.emit(brutal)
 	Events.camera_focus_requested.emit(global_position, DEATH_TIME)
+	Events.camera_shake_requested.emit(1.0 if brutal else 0.3)
 	Engine.time_scale = DEATH_SLOWMO
-	await get_tree().create_timer(DEATH_TIME, true, false, true).timeout
-	Engine.time_scale = 1.0
-	get_tree().reload_current_scene()
