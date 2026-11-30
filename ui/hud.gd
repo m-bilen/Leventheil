@@ -43,7 +43,12 @@ func _on_spikes_changed(count: int) -> void:
 	spike_count.text = str(count)
 
 func _on_wave_started(number: int) -> void:
-	show_banner("Wave " + to_roman(number))
+	if number <= GameState.TRAINING_WAVES:
+		show_banner("Training")
+	else:
+		show_banner("Wave " + to_roman(number - GameState.TRAINING_WAVES))
+
+
 func _on_boss_spawned(name_text: String) -> void:
 	show_banner(name_text)
 	boss_bar.visible = true

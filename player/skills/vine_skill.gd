@@ -76,5 +76,3 @@ func _on_wave_started(number: int) -> void:
 		return
 	unlocked = true
 	refresh_active()
-	await get_tree().create_timer(2.5).timeout
-	Events.ability_unlocked.emit("Vines awakened (Q)")
