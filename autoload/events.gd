@@ -39,3 +39,5 @@ signal game_started
 signal game_won
 @warning_ignore("unused_signal")
 signal vines_unlocked
+@warning_ignore("unused_signal")
+signal hint_shown(text: String, hold: float)

@@ -12,11 +12,13 @@ const LightPoolShader = preload("res://world/light_pool.gdshader")
 const POOL_SIZE = 6
 const VICTORY_DELAY = 1.5
 const HINT_DELAY = 2.5
+const HINT_BASE = 1.5
+const HINT_PER_CHAR = 0.05
 const WAVES = [
-	{"basic": 5, "heavy": 0, "interval": 1.2, "hint": "Left click to strike. Right click to dash."},
-	{"basic": 0, "heavy": 0, "caster": 2, "interval": 1.5, "hint": "Press Q to shed your thorns. Space lashes a vine to pull them close."},
-	{"basic": 8, "heavy": 0, "caster": 1, "interval": 0.8, "hint": "With thorns, jump to scatter spikes. Press Q to root them into traps."},
-	{"basic": 0, "heavy": 1, "interval": 1.0, "hint": "When its maw opens, dash into it to parry."},
+	{"basic": 5, "heavy": 0, "interval": 1.2, "hint": ["Left click to strike. Right click to dash."]},
+	{"basic": 0, "heavy": 0, "caster": 2, "interval": 1.5, "hint": ["Press Q to shed your thorns. You move faster without them.", "Without thorns, Space lashes a vine that pulls enemies to you."]},
+	{"basic": 8, "heavy": 0, "caster": 1, "interval": 0.8, "hint": ["With thorns, Space throws one where you aim.", "Then press Q: thrown thorns sprout into vine traps."]},
+	{"basic": 0, "heavy": 1, "interval": 1.0, "hint": ["When its maw opens, dash into it to parry.", "Strike its sides or back to harvest thorns."]},
 	{"basic": 0, "heavy": 2, "caster": 3, "interval": 1.2},
 	{"basic": 14, "heavy": 2, "caster": 2, "interval": 0.5},
 	{"basic": 12, "heavy": 0, "caster": 4, "interval": 0.6},
@@ -49,7 +51,7 @@ func start_wave() -> void:
 	Events.wave_started.emit(wave_index + 1)
 	var wave = WAVES[wave_index]
 	if wave.has("hint"):
-		show_hint(wave["hint"])
+		show_hints(wave["hint"])
 	spawn_queue.clear()
 	for i in wave["basic"]:
 		spawn_queue.append(EnemyScene)
@@ -101,9 +103,14 @@ func pick_spawn_position() -> Vector3:
 			return pos
 	return pos
 
-func show_hint(text: String) -> void:
+func show_hints(lines: Array) -> void:
 	await get_tree().create_timer(HINT_DELAY).timeout
-	Events.ability_unlocked.emit(text)
+	for line in lines:
+		if not is_inside_tree():
+			return
+		var hold = HINT_BASE + line.length() * HINT_PER_CHAR
+		Events.hint_shown.emit(line, hold)
+		await get_tree().create_timer(hold + 1.0).timeout
 
 
 func use_fake_lights() -> void:

@@ -51,6 +51,8 @@ var weight = 0.0
 @onready var dash_sound: AudioStreamPlayer3D = $DashSound
 @onready var hurt_sound: AudioStreamPlayer3D = $HurtSound
 @onready var ragdoll: PhysicalBoneSimulator3D = $Model/Skeleton3D/PhysicalBoneSimulator3D
+@onready var vine_dash_sound: AudioStreamPlayer3D = $VineDashSound
+@onready var spike_skill = $SpikeSkill
 var bob_time = 0.0
 var was_on_floor = true 
 const SPEED_LIGHT = 6.0
@@ -114,7 +116,7 @@ func _physics_process(delta: float) -> void:
 		cooldown_timer = DASH_COOLDOWN
 		dash_started.emit()
 		dash_started.emit()
-		Audio.play_node(dash_sound)
+		Audio.play_node(dash_sound if spike_skill.is_active else vine_dash_sound)
 		if can_parry() and  try_parry():
 			parried.emit()
 			cooldown_timer = 0.0

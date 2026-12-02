@@ -29,6 +29,7 @@ func _ready() -> void:
 	visible = not GameState.in_menu
 	Events.game_started.connect(show)
 	Events.vines_unlocked.connect(vine_icon.show)
+	Events.hint_shown.connect(show_banner)
 
 func _on_player_health_changed(health: int, max_health: int) -> void:
 	while health_row.get_child_count() < max_health:
@@ -73,13 +74,13 @@ func _on_boss_state_changed(remaining: int, total: int, rage: float) -> void:
 		tween.tween_property(boss_bar, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(boss_bar.hide)
 
-func show_banner(text: String) -> void:
+func show_banner(text: String, hold: float = 1.5) -> void:
 	if banner_tween:
 		banner_tween.kill()
 	wave_label.text = text
 	wave_label.modulate.a = 1.0
 	banner_tween = create_tween()
-	banner_tween.tween_interval(1.5)
+	banner_tween.tween_interval(hold)
 	banner_tween.tween_property(wave_label, "modulate:a", 0.0, 0.8)
 
 func _on_stance_changed(spikes_active: bool) -> void:

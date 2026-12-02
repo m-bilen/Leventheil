@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://dj45kudyucvwg" path="res://audio/SFX/dash/dash_spin_02.wav" id="18_x7c3f"]
 [ext_resource type="AudioStream" uid="uid://cj5mchf3g16q0" path="res://audio/SFX/dash/dash_spin_03.wav" id="19_bjvpn"]
 [ext_resource type="AudioStream" uid="uid://c2yvkialk4b6l" path="res://audio/SFX/dash/dash_spin_04.wav" id="20_s7qer"]
+[ext_resource type="AudioStream" uid="uid://nnkeby8n8gda" path="res://audio/SFX/dash/dash_B.wav" id="21_g4c7l"]
 [ext_resource type="AudioStream" uid="uid://cfxsyrvskmpys" path="res://audio/player/hurt_01.wav" id="21_s7qer"]
 [ext_resource type="AudioStream" uid="uid://namc8ph3sw2f" path="res://audio/player/hurt_02.wav" id="22_g4c7l"]
 [ext_resource type="AudioStream" uid="uid://bdk1hxlbgshj2" path="res://audio/player/hurt_03.wav" id="23_knn7v"]
@@ -1132,6 +1133,11 @@ stream_1/stream = ExtResource("18_x7c3f")
 stream_2/stream = ExtResource("19_bjvpn")
 stream_3/stream = ExtResource("20_s7qer")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_knn7v"]
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("21_g4c7l")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7pqkx"]
 random_pitch = 1.0594631
 streams_count = 3
@@ -1647,7 +1653,7 @@ linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_Spine1"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1657,17 +1663,17 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_s7qer")
 
 [node name="Physical Bone mixamorig5_Head" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=916915199]
-transform = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, -2.9907227e-05, 1.6561813, 0.035882525)
+transform = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, -2.9907227e-05, 1.6561813, 0.035770714)
 collision_layer = 0
 collision_mask = 4
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0018121414, 0.10981882)
-body_offset = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, 0, 0.09890509, 0.047762346)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0019120127, 0.10976855)
+body_offset = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, 0, 0.09890509, 0.047650535)
 linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_Head"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1687,7 +1693,7 @@ linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_LeftArm"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1697,12 +1703,12 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_knn7v")
 
 [node name="Physical Bone mixamorig5_LeftForeArm" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1099616271]
-transform = Transform3D(0.0668419, 0.025687601, -0.9974329, -0.16618098, -0.98541903, -0.036514636, -0.9838273, 0.16819507, -0.06159848, 0.57889295, 1.4209623, -0.037400622)
+transform = Transform3D(0.06684189, 0.0256876, -0.9974329, -0.16618098, -0.98541903, -0.036514636, -0.98382723, 0.16819508, -0.061598476, 0.57889295, 1.4209623, -0.037400622)
 collision_layer = 0
 collision_mask = 4
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.035549e-06, 0.00014252089, 0.12387347)
-body_offset = Transform3D(0.99999976, -2.9802322e-08, -8.940697e-08, -3.7252903e-09, 3.2316893e-07, -0.99999994, 2.9802322e-08, 0.99999994, 4.3120235e-07, 8.046627e-06, 0.12387347, -0.00014257431)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.036013e-06, 0.0001425209, 0.12387349)
+body_offset = Transform3D(0.9999998, -1.4901161e-08, -8.568168e-08, 0, 3.222376e-07, -0.99999994, 2.9802322e-08, 0.99999994, 4.3120235e-07, 8.046627e-06, 0.12387347, -0.00014257431)
 linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_LeftForeArm"
@@ -1728,7 +1734,7 @@ linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_RightArm"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1769,7 +1775,7 @@ linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_LeftUpLeg"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1800,17 +1806,17 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_b8hi5")
 
 [node name="Physical Bone mixamorig5_RightUpLeg" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=186696381]
-transform = Transform3D(-0.997255, 2.3634552e-08, 0.074044, 0.073989406, -0.03839175, 0.9965198, 0.002842702, 0.99926275, 0.038286366, -0.10979815, 0.7867321, 0.010285284)
+transform = Transform3D(-0.99725497, 2.3634556e-08, 0.074044, 0.073989406, -0.038391754, 0.9965198, 0.002842702, 0.9992628, 0.038286366, -0.10979815, 0.7867321, 0.010285284)
 collision_layer = 0
 collision_mask = 4
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0084096e-10, 1.068567e-07, 0.21647775)
-body_offset = Transform3D(0.9999998, -6.9849193e-10, -1.3897079e-09, 4.656613e-10, -3.1292439e-07, -1, -2.3283064e-10, 1.0000001, -3.1292439e-07, 0, 0.21647775, -3.9115548e-08)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.008409e-10, 1.0685672e-07, 0.21647775)
+body_offset = Transform3D(0.9999999, -4.656613e-10, -1.3897079e-09, 4.656613e-10, -3.1292439e-07, -1, -2.3283064e-10, 1, -3.1292439e-07, 0, 0.21647775, -3.9115548e-08)
 linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_RightUpLeg"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 19.999998
+joint_constraints/twist_span = 19.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -1870,6 +1876,11 @@ omni_attenuation = 1.5
 [node name="DashSound" type="AudioStreamPlayer3D" parent="." unique_id=1757594868]
 stream = SubResource("AudioStreamRandomizer_e7oew")
 volume_db = -6.0
+bus = &"SFX"
+
+[node name="VineDashSound" type="AudioStreamPlayer3D" parent="." unique_id=650709065]
+stream = SubResource("AudioStreamRandomizer_knn7v")
+volume_db = -8.0
 bus = &"SFX"
 
 [node name="HurtSound" type="AudioStreamPlayer3D" parent="." unique_id=1573088351]
