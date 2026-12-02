@@ -62,6 +62,7 @@ const DASH_TIME = 0.2
 const DEATH_SLOWMO = 0.3
 const DEATH_TIME = 2.5
 const BODY_HEIGHT = 1.7
+const AIM_HEIGHT = 1.0
 var is_dashing = false 
 var dash_timer = 0.0
 var dash_direction = Vector3.ZERO
@@ -238,19 +239,21 @@ func update_animation() -> void:
 func play_anim(anim_name: String) -> void:
 	if anim.current_animation != anim_name:
 		anim.play(anim_name)
+
 func get_aim_direction() -> Vector3:
 	var mouse_pos = get_viewport().get_mouse_position()
 	var cam = get_viewport().get_camera_3d()
 	var ray_from = cam.project_ray_origin(mouse_pos)
 	var ray_dir = cam.project_ray_normal(mouse_pos)
-	var ground = Plane(Vector3.UP , global_position.y)
-	var hit = ground.intersects_ray(ray_from , ray_dir)
-	if hit == null:
+	var target = aim_at_enemy(ray_from, ray_dir)
+	if target == null:
+		var plane = Plane(Vector3.UP, global_position.y + AIM_HEIGHT)
+		target = plane.intersects_ray(ray_from, ray_dir)
+	if target == null:
 		return Vector3.ZERO
-	var aim = hit - global_position
+	var aim = target - global_position
 	aim.y = 0
 	return aim.normalized()
-
 func hit_stop(duration: float) -> void:
 	if in_finisher:
 		return
@@ -370,3 +373,10 @@ func die(source: Node3D) -> void:
 
 func _on_game_won() -> void:
 	is_won = true
+
+func aim_at_enemy(from: Vector3, dir: Vector3):
+	var query = PhysicsRayQueryParameters3D.create(from, from + dir * 100.0, 2)
+	var hit = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return null
+	return hit.collider.global_position
