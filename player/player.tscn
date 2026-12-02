@@ -1663,12 +1663,12 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_s7qer")
 
 [node name="Physical Bone mixamorig5_Head" type="PhysicalBone3D" parent="Model/Skeleton3D/PhysicalBoneSimulator3D" unique_id=916915199]
-transform = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, -2.9907227e-05, 1.6561813, 0.035760626)
+transform = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, -2.9907227e-05, 1.6561813, 0.035008207)
 collision_layer = 0
 collision_mask = 4
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0019210204, 0.10976401)
-body_offset = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, 0, 0.09890509, 0.047640447)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0025930814, 0.10942568)
+body_offset = Transform3D(-1, 0, 0, 0, 0.44965836, -0.89320064, 0, -0.89320064, -0.44965836, 0, 0.09890509, 0.046888027)
 linear_damp = 0.5
 angular_damp = 3.0
 bone_name = "mixamorig5_Head"

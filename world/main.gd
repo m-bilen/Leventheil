@@ -15,9 +15,9 @@ const HINT_DELAY = 2.5
 const HINT_BASE = 1.5
 const HINT_PER_CHAR = 0.05
 const WAVES = [
-	{"basic": 5, "heavy": 0, "interval": 1.2, "hint": ["Left click to strike. Right click to dash."]},
-	{"basic": 0, "heavy": 0, "caster": 2, "interval": 1.5, "hint": ["Press Q to shed your thorns. You move faster without them.", "Without thorns, Space lashes a vine that pulls enemies to you."]},
-	{"basic": 8, "heavy": 0, "caster": 1, "interval": 0.8, "hint": ["With thorns, Space throws one where you aim.", "Then press Q: thrown thorns sprout into vine traps."]},
+	{"basic": 5, "heavy": 0, "interval": 1.2, "hint": ["Left click to strike.", "Right click to dash toward your cursor."]},
+	{"basic": 0, "heavy": 0, "caster": 2, "interval": 1.5, "hint": ["Q switches between two forms: Thorns and Vines.", "In Vine form you move faster, and Space lashes a vine that pulls enemies to you."]},
+	{"basic": 8, "heavy": 0, "caster": 1, "interval": 0.8, "hint": ["In Thorn form, Space jumps and throws a thorn where you aim.", "Press Q afterwards: thrown thorns sprout into vine traps."]},
 	{"basic": 0, "heavy": 1, "interval": 1.0, "hint": ["When its maw opens, dash into it to parry.", "Strike its sides or back to harvest thorns."]},
 	{"basic": 0, "heavy": 2, "caster": 3, "interval": 1.2},
 	{"basic": 14, "heavy": 2, "caster": 2, "interval": 0.5},
@@ -105,6 +105,12 @@ func pick_spawn_position() -> Vector3:
 
 func show_hints(lines: Array) -> void:
 	await get_tree().create_timer(HINT_DELAY).timeout
+	if not is_inside_tree():
+		return
+	if not GameState.seen_hints.has(wave_index):
+		GameState.seen_hints.append(wave_index)
+		$TutorialCard.show_card(lines)
+		return
 	for line in lines:
 		if not is_inside_tree():
 			return

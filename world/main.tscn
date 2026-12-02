@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://bl15dv38xgrij" path="res://enemies/enemy.tscn" id="28_7udvg"]
 [ext_resource type="PackedScene" uid="uid://c5g2oh1hvui25" path="res://enemies/boss_model.tscn" id="29_f21cl"]
 [ext_resource type="Script" uid="uid://qey6cm4cdjn6" path="res://ui/victory_screen.gd" id="30_w6b5a"]
+[ext_resource type="Script" uid="uid://cbawgg18lcdkv" path="res://ui/tutorial_card.gd" id="32_r8g5k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 size = Vector3(80, 0.5, 80)
@@ -714,6 +715,16 @@ text = "Quit
 "
 flat = true
 
+[node name="Controls" type="Label" parent="MainMenu/Menu" unique_id=1267576443]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
+theme_override_font_sizes/font_size = 20
+text = "LMB  strike      RMB  dash / parry
+Q  shed thorns      Space  jump / vine
+Shift  run      Esc  pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SettingsPanel" parent="MainMenu" unique_id=1632999185 instance=ExtResource("25_dxnsj")]
 anchors_preset = 6
 anchor_left = 1.0
@@ -798,5 +809,49 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 theme_override_font_sizes/font_size = 22
 text = "press any key."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialCard" type="CanvasLayer" parent="." unique_id=221926814]
+process_mode = 3
+layer = 25
+script = ExtResource("32_r8g5k")
+
+[node name="ColorRect" type="ColorRect" parent="TutorialCard" unique_id=1708725701]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="Panel" type="VBoxContainer" parent="TutorialCard" unique_id=351041567]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("25_n7uhj")
+theme_override_constants/separation = 30
+
+[node name="Text" type="Label" parent="TutorialCard/Panel" unique_id=1218230101]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="TutorialCard/Panel" unique_id=1701396731]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
+theme_override_font_sizes/font_size = 20
+text = "press any key"
 horizontal_alignment = 1
 vertical_alignment = 1

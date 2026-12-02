@@ -109,12 +109,11 @@ func _physics_process(delta: float) -> void:
 	var t = get_weight_ratio()
 	var walk_speed = lerp(SPEED_LIGHT, SPEED_HEAVY, t)
 	var current_speed = walk_speed
-	if Input.is_action_just_pressed("dash") and not is_dashing and direction and cooldown_timer <=0 and swap_lock_timer <= 0:
+	if Input.is_action_just_pressed("dash") and not is_dashing:
 		is_dashing = true
 		anim.play(ANIM_DASH, -1.0, 3.0)
 		action_timer = DASH_TIME
 		cooldown_timer = DASH_COOLDOWN
-		dash_started.emit()
 		dash_started.emit()
 		Audio.play_node(dash_sound if spike_skill.is_active else vine_dash_sound)
 		if can_parry() and  try_parry():
@@ -123,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			hit_stop(0.15)
 			Events.camera_shake_requested.emit(0.5)
 		dash_timer = action_timer
-		dash_direction = direction
+		dash_direction = direction if direction else get_aim_direction()
 		
 	if Input.is_action_pressed("run"):
 		current_speed = lerp(RUN_SPEED_LIGHT, RUN_SPEED_HEAVY, t)
