@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		var sway = Vector3(sin(t * 0.3) * 0.08, sin(t * 0.47) * 0.05, 0.0)
 		global_transform = menu_camera.global_transform.translated_local(sway)
 		return
-	var anchor = focus_point if is_focusing else target.global_position
+	var anchor = focus_point if is_focusing else target.get_global_transform_interpolated().origin
 	var step = delta
 	if is_focusing:
 		step = delta / Engine.time_scale

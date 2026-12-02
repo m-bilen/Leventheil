@@ -4,9 +4,13 @@ const MAX_RANGE = 10.0
 var travelled = 0.0
 var is_flying = false
 var fly_direction = Vector3.ZERO
+
 func launch(direction: Vector3)-> void:
 	is_flying = true
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	fly_direction = direction
+	look_at(global_position + direction, Vector3.UP)
+	rotate_object_local(Vector3.RIGHT, -PI / 2)
 func _process(delta:float) -> void:
 	if not is_flying:
 		return
