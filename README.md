@@ -3,7 +3,7 @@ A top-down 3D arena combat demo built in Godot 4, where **your weapon is also yo
 
 Thorns orbit your character. They make you strong, armored and slow. Every time you use them they are spent, and you get lighter and faster. To get them back you switch to your light Vine form and earn them by fighting.
 
-**[Play it on itch.io]https://mbilen.itch.io/leventheil — web and Windows builds. A full run takes about 6–10 minutes.
+**[Play it on itch.io](https://mbilen.itch.io/leventheil)** — web and Windows builds. A full run takes about 6–10 minutes.
 
 ## How it plays
 
