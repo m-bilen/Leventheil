@@ -4,6 +4,9 @@ extends CanvasLayer
 @onready var resume_button: Button = $Menu/Resume
 @onready var restart_button: Button = $Menu/Restart
 @onready var quit_button: Button = $Menu/Quit
+@onready var menu: VBoxContainer = $Menu
+@onready var settings_button: Button = $Menu/Settings
+@onready var settings: VBoxContainer = $SettingsPanel
 
 var player_dead = false
 
@@ -15,10 +18,17 @@ func _ready() -> void:
 	restart_button.pressed.connect(_on_restart)
 	quit_button.pressed.connect(_on_quit)
 	Events.player_died.connect(_on_player_died)
+	settings_button.pressed.connect(_on_settings)
+	settings.closed.connect(_on_settings_closed)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and not player_dead and not GameState.in_menu:
+	if not event.is_action_pressed("pause") or player_dead or GameState.in_menu:
+		return
+	if settings.visible:
+		settings.close()
+	else:
 		toggle()
+	get_viewport().set_input_as_handled()
 
 func toggle() -> void:
 	visible = not visible
@@ -40,3 +50,12 @@ func _on_quit() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	get_tree().reload_current_scene()
+
+func _on_settings() -> void:
+	menu.hide()
+	settings.open()
+
+
+func _on_settings_closed() -> void:
+	menu.show()
+	settings_button.grab_focus()

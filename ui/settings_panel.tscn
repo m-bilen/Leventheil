@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c21qm2ic62vyn"]
+
+[ext_resource type="Theme" uid="uid://mo68n2spicdn" path="res://ui/menu_theme.tres" id="1_owbak"]
+[ext_resource type="Script" uid="uid://cp4k7d25lges2" path="res://ui/settings_panel.gd" id="2_of5of"]
+
+[node name="SettingsPanel" type="VBoxContainer" unique_id=995597718]
+theme = ExtResource("1_owbak")
+theme_override_constants/separation = 16
+script = ExtResource("2_of5of")
+
+[node name="Title" type="Label" parent="." unique_id=273851954]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="." unique_id=1710345383]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Music" unique_id=512885055]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="Slider" type="HSlider" parent="Music" unique_id=484676023]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="Effects" type="HBoxContainer" parent="." unique_id=2025631064]
+layout_mode = 2
+
+[node name="Effects" type="Label" parent="Effects" unique_id=935723309]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Effects
+"
+
+[node name="Slider" type="HSlider" parent="Effects" unique_id=1088350041]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="Fullscreen" type="CheckButton" parent="." unique_id=1015164976]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="Back" type="Button" parent="." unique_id=28570504]
+layout_mode = 2
+text = "Back"
