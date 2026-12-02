@@ -9,6 +9,7 @@ const WINDUP_TIME = 0.8
 const ATTACK_COOLDOWN = 2.5
 const LEAD_TIME = 0.6
 const MAX_LEAD = 3.0
+const HEAVY_AVOID = 5.0
 
 var windup_timer = 0.0
 var attack_timer = 1.5
@@ -27,6 +28,8 @@ func _physics_process(delta: float) -> void:
 		elif dist > KEEP_MAX:
 			move = to_player.normalized()
 	var next = global_position + move
+	if windup_timer <= 0.0:
+		move = (move + get_heavy_avoidance()).limit_length(1.0)
 	if Vector2(next.x, next.z).length() > ARENA_RADIUS:
 		move = Vector3.ZERO
 	velocity.x = move.x * SPEED
@@ -75,3 +78,13 @@ func interrupt() -> void:
 
 func _on_damaged() -> void:
 	interrupt()
+
+func get_heavy_avoidance() -> Vector3:
+	var push = Vector3.ZERO
+	for heavy in get_tree().get_nodes_in_group("heavies"):
+		var offset = global_position - heavy.global_position
+		offset.y = 0
+		var d = offset.length()
+		if d > 0.001 and d < HEAVY_AVOID:
+			push += offset / d * (1.0 - d / HEAVY_AVOID)
+	return push

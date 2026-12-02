@@ -23,10 +23,12 @@ harvestable = true
 can_push = true
 slam_chance = 0.35
 max_health = 30
+pullable = false
 spirit = 2
 hit_sound = SubResource("AudioStreamRandomizer_mrpp6")
 death_scale = 1.8
 body_radius = 1.2
+personal_space = 1.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=216324921]
 shape = SubResource("BoxShape3D_4gyqm")

@@ -64,6 +64,7 @@ var bite_done = false
 
 func _ready() -> void:
 	super()
+	add_to_group("heavies")
 	speed *= randf_range(0.9, 1.1)
 	turn_speed = TURN_SPEED * randf_range(0.8, 1.2)
 	start_windup_time = windup_time

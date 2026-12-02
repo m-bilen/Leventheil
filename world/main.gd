@@ -17,9 +17,9 @@ const WAVES = [
 	{"basic": 0, "heavy": 0, "caster": 2, "interval": 1.5, "hint": "Press Q to shed your thorns. Space lashes a vine to pull them close."},
 	{"basic": 8, "heavy": 0, "caster": 1, "interval": 0.8, "hint": "With thorns, jump to scatter spikes. Press Q to root them into traps."},
 	{"basic": 0, "heavy": 1, "interval": 1.0, "hint": "When its maw opens, dash into it to parry."},
-	{"basic": 12, "heavy": 0, "caster": 4, "interval": 0.6},
 	{"basic": 0, "heavy": 2, "caster": 3, "interval": 1.2},
 	{"basic": 14, "heavy": 2, "caster": 2, "interval": 0.5},
+	{"basic": 12, "heavy": 0, "caster": 4, "interval": 0.6},
 	{"basic": 4, "heavy": 0, "boss": 1, "caster": 2, "interval": 1.5},
 ]
 var wave_index = 0

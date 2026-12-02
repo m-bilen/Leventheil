@@ -12,6 +12,7 @@ const SEPARATION_STRENGTH = 4.0
 @export var death_sound: AudioStream
 @export var death_scale: float = 1.0
 @export var body_radius: float = 0.4
+@export var personal_space: float = 0.0
 @export var kill_push: float = 4.0
 @export var kill_lift: float = 1.0
 
@@ -157,7 +158,7 @@ func get_separation() -> Vector3:
 		var offset = global_position - other.global_position
 		offset.y = 0
 		var d = offset.length()
-		var min_dist = body_radius + other.body_radius
+		var min_dist = body_radius + other.body_radius + max(personal_space, other.personal_space)
 		if other.body_radius < body_radius:
 			continue
 		if d >= min_dist or d < 0.001:
