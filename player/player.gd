@@ -109,7 +109,7 @@ func _physics_process(delta: float) -> void:
 	var t = get_weight_ratio()
 	var walk_speed = lerp(SPEED_LIGHT, SPEED_HEAVY, t)
 	var current_speed = walk_speed
-	if Input.is_action_just_pressed("dash") and not is_dashing:
+	if Input.is_action_just_pressed("dash") and not is_dashing and cooldown_timer <= 0 and swap_lock_timer <= 0:
 		is_dashing = true
 		anim.play(ANIM_DASH, -1.0, 3.0)
 		action_timer = DASH_TIME

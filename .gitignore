@@ -9,3 +9,4 @@ Thumbs.db
 # Mixamo source files - too large, re-downloadable from mixamo.com
 *.fbx
 romero/*.png
+web.*
