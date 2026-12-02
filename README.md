@@ -1,10 +1,9 @@
 # Leventheil
-
-A 2.5D arena combat demo built in Godot 4, where **your weapon is also your weight**.
+A top-down 3D arena combat demo built in Godot 4, where **your weapon is also your weight**.
 
 Thorns orbit your character. They make you strong, armored and slow. Every time you use them they are spent, and you get lighter and faster. To get them back you switch to your light Vine form and earn them by fighting.
 
-**[Play it on itch.io](ITCH_URL)** — web and Windows builds. A full run takes about 6–10 minutes.
+**[Play it on itch.io]https://mbilen.itch.io/leventheil — web and Windows builds. A full run takes about 6–10 minutes.
 
 ## How it plays
 
@@ -56,7 +55,7 @@ I designed the game and wrote it over three months, with Claude (Anthropic) as a
 
 **Font:** IM FELL English by Igino Marini, SIL Open Font License
 
-**Music:** "walk sand drone guitar synth soundscape cinematic" by szegvari ([Freesound](https://freesound.org)), LICENSE — CC0 rearranged and looped; also used for the boss entrance
+**Music:** "walk sand drone guitar synth soundscape cinematic" by szegvari ([Freesound](https://freesound.org)), CC0 — rearranged and looped; also used for the boss entrance
 
 **Sound effects:**
 - impactwood07, impactwood10, impactwood12, impactwood14, crack01 — Independent.nu, *35 Wooden Cracks/Hits/Destructions* ([OpenGameArt](https://opengameart.org/content/35-wooden-crackshitsdestructions)), CC0 — trimmed, layered

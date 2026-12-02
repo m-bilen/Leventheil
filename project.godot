@@ -13,6 +13,9 @@ config_version=5
 config/name="Leventheil"
 run/main_scene="uid://bonmonio1csdd"
 config/features=PackedStringArray("4.6", "Forward Plus")
+boot_splash/bg_color=Color(0.043137256, 0.05882353, 0.039215688, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://crwelkib8wcag"
 config/icon="uid://crwelkib8wcag"
 
 [audio]
