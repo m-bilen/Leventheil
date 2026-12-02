@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path d="M6 58 C 18 54, 28 40, 34 24 C 38 14, 44 8, 54 4 C 48 14, 46 26, 48 40 C 49 48, 52 54, 58 58 Z" fill="#D8CCB8" stroke="#2B231C" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M30 54 C 36 44, 40 30, 50 10" fill="none" stroke="#8C7F6B" stroke-width="2" stroke-linecap="round"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64"
+   height="64"
+   viewBox="0 0 16.933333 16.933333"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1">
+    <path
+       id="path1"
+       style="fill:#6b5b4a;fill-opacity:1;stroke:#8fd67a;stroke-width:0.665;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;stroke-miterlimit:10"
+       d="M 14.269689,15.506528 9.4520468,15.407638 3.091597,15.504166 6.4855185,8.9275274 10.540643,1.2435315 C 6.970721,10.908727 9.2683376,13.534185 14.269689,15.506528 Z" />
+  </g>
 </svg>
