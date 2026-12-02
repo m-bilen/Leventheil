@@ -5,7 +5,7 @@ const PATH = "user://settings.cfg"
 
 var music_volume = 0.8
 var sfx_volume = 0.8
-var fullscreen = false
+var fullscreen = true
 var base_db = {}
 
 
