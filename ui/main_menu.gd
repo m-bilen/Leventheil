@@ -9,6 +9,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(get_tree().quit)
 	if visible:
 		play_button.grab_focus()
+		Audio.fade_music(Audio.MENU_DB, 3.0)
 
 func _on_play() -> void:
 	GameState.in_menu = false

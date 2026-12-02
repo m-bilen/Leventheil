@@ -1,7 +1,7 @@
 extends Node
 const TRAINING_WAVES = 4
 var in_menu = true
-var current_wave = 0
+var current_wave = 7
 var run_time = 0.0
 var deaths = 0
 var parries = 0

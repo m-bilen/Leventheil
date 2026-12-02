@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cxvror4lgwlgm" path="res://audio/audio.gd" id="1_rqear"]
 [ext_resource type="AudioStream" uid="uid://cqjmfhhysefhi" path="res://audio/SFX/parry/parry_12_bright.wav" id="2_vnuy2"]
+[ext_resource type="AudioStream" uid="uid://bl514oadu6gr1" path="res://audio/music/forest_theme.ogg" id="3_5tuxm"]
+[ext_resource type="AudioStream" uid="uid://o0idacxs3hkk" path="res://audio/SFX/zimbrok_C.ogg" id="3_snds3"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5tuxm"]
 random_pitch = 1.0594631
@@ -11,3 +13,5 @@ stream_0/stream = ExtResource("2_vnuy2")
 [node name="Audio" type="Node" unique_id=1547096466]
 script = ExtResource("1_rqear")
 parry_sound = SubResource("AudioStreamRandomizer_5tuxm")
+boss_roar_sound = ExtResource("3_snds3")
+music = ExtResource("3_5tuxm")
