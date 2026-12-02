@@ -243,4 +243,4 @@ func make_glow_material(shader: Shader) -> ShaderMaterial:
 	return material
 
 func growl() -> void:
-	growl_sound.play()
+	Audio.play_node(growl_sound)

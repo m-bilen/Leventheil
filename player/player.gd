@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 		cooldown_timer = DASH_COOLDOWN
 		dash_started.emit()
 		dash_started.emit()
-		dash_sound.play()
+		Audio.play_node(dash_sound)
 		if can_parry() and  try_parry():
 			parried.emit()
 			cooldown_timer = 0.0
@@ -177,7 +177,7 @@ func take_damage(amount: int, source: Node3D = null) -> void:
 			Events.player_shielded.emit()
 			return
 	health -= amount
-	hurt_sound.play()
+	Audio.play_node(hurt_sound)
 	Events.player_health_changed.emit(health, MAX_HEALTH)
 	Events.camera_shake_requested.emit(0.6)
 	if health <= 0:

@@ -25,6 +25,10 @@ Events="*uid://cb3ivuo4gldfn"
 GameState="*uid://b22tjms6wg0do"
 Audio="*uid://hgciigulfoup"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [gui]
 
 theme/custom_font="uid://cm1q8fcp7okux"

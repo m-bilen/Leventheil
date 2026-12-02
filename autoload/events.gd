@@ -37,3 +37,5 @@ signal player_died(brutal: bool)
 signal game_started
 @warning_ignore("unused_signal")
 signal game_won
+@warning_ignore("unused_signal")
+signal vines_unlocked

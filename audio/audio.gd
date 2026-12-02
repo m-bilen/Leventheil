@@ -20,7 +20,8 @@ func play_at(stream: AudioStream, point: Vector3, volume_db: float = 0.0) -> voi
 	if stream == null:
 		return
 	var player = AudioStreamPlayer3D.new()
-	player.stream = stream
+	player.stream = pick(stream)
+	player.pitch_scale = pick_pitch(stream)
 	player.bus = "SFX"
 	player.volume_db = volume_db
 	add_child(player)
@@ -33,7 +34,8 @@ func play_flat(stream: AudioStream, volume_db: float = 0.0) -> void:
 	if stream == null:
 		return
 	var player = AudioStreamPlayer.new()
-	player.stream = stream
+	player.stream = pick(stream)
+	player.pitch_scale = pick_pitch(stream)
 	player.bus = "SFX"
 	player.volume_db = volume_db
 	add_child(player)
@@ -63,3 +65,23 @@ func _on_boss_spawned(_boss_name: String) -> void:
 func _on_dash_hit_landed(target: Node3D) -> void:
 	var stream = target.dash_hit_sound if target.dash_hit_sound else target.hit_sound
 	play_at(stream, target.global_position)
+
+func pick(stream: AudioStream) -> AudioStream:
+	if stream is AudioStreamRandomizer and stream.streams_count > 0:
+		return stream.get_stream(randi() % stream.streams_count)
+	return stream
+
+
+func pick_pitch(stream: AudioStream) -> float:
+	var semitones = stream.get("random_pitch_semitones") if stream else null
+	if semitones == null:
+		return 1.0
+	return pow(2.0, randf_range(-semitones, semitones) / 12.0)
+
+func play_node(player: AudioStreamPlayer3D) -> void:
+	if not player.has_meta("source"):
+		player.set_meta("source", player.stream)
+	var source = player.get_meta("source")
+	player.stream = pick(source)
+	player.pitch_scale = pick_pitch(source)
+	player.play()

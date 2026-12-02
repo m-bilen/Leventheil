@@ -28,6 +28,7 @@ func _ready() -> void:
 	vine_icon.visible = false
 	visible = not GameState.in_menu
 	Events.game_started.connect(show)
+	Events.vines_unlocked.connect(vine_icon.show)
 
 func _on_player_health_changed(health: int, max_health: int) -> void:
 	while health_row.get_child_count() < max_health:
@@ -73,8 +74,6 @@ func _on_boss_state_changed(remaining: int, total: int, rage: float) -> void:
 		tween.tween_callback(boss_bar.hide)
 
 func show_banner(text: String) -> void:
-	if text.begins_with("Vines"):
-		vine_icon.visible = true
 	if banner_tween:
 		banner_tween.kill()
 	wave_label.text = text

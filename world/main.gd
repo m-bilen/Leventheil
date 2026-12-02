@@ -8,6 +8,8 @@ const FIRST_SPAWN_DELAY = 1.5
 const WAVE_BREAK = 4.0
 const MIN_SPAWN_DISTANCE = 7.0
 const SPAWN_ATTEMPTS = 10
+const LightPoolShader = preload("res://world/light_pool.gdshader")
+const POOL_SIZE = 6
 const VICTORY_DELAY = 1.5
 const HINT_DELAY = 2.5
 const WAVES = [
@@ -39,6 +41,9 @@ func _ready() -> void:
 	else:
 		$MenuProps.queue_free()
 		start_wave()
+	if OS.has_feature("web"):
+		use_fake_lights()
+
 func start_wave() -> void:
 	GameState.current_wave = wave_index
 	Events.wave_started.emit(wave_index + 1)
@@ -99,3 +104,26 @@ func pick_spawn_position() -> Vector3:
 func show_hint(text: String) -> void:
 	await get_tree().create_timer(HINT_DELAY).timeout
 	Events.ability_unlocked.emit(text)
+
+
+func use_fake_lights() -> void:
+	var mat = ShaderMaterial.new()
+	mat.shader = LightPoolShader
+	var space = get_world_3d().direct_space_state
+	for shaft in $LightShafts.get_children():
+		var light = shaft.get_node_or_null("ShaftLight")
+		if not light:
+			continue
+		var from = light.global_position
+		var to = from - light.global_basis.z * 20.0
+		var hit = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
+		light.queue_free()
+		if hit.is_empty():
+			continue
+		var pool = MeshInstance3D.new()
+		var plane = PlaneMesh.new()
+		plane.size = Vector2(POOL_SIZE, POOL_SIZE)
+		pool.mesh = plane
+		pool.material_override = mat
+		add_child(pool)
+		pool.global_position = hit.position + Vector3.UP * 0.05

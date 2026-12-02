@@ -76,3 +76,4 @@ func _on_wave_started(number: int) -> void:
 		return
 	unlocked = true
 	refresh_active()
+	Events.vines_unlocked.emit()
