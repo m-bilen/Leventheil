@@ -1,5 +1,5 @@
 
-https://github.com/user-attachments/assets/55de6048-1424-4048-8578-1070ea4bf27e
+https://github.com/user-attachments/assets/05487f80-e085-4a6a-9e82-17bc885ae516
 # Leventheil
 A top-down 3D arena combat demo built in Godot 4, where **your weapon is also your weight**.
 
