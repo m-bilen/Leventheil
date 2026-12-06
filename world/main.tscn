@@ -218,9 +218,12 @@ directional_shadow_max_distance = 50.0
 [node name="Camera3D" type="Camera3D" parent="." unique_id=490802686 node_paths=PackedStringArray("target", "menu_camera")]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 2.5, 6)
+fov = 55.0
 script = ExtResource("2_cmo1i")
 target = NodePath("../Player")
 menu_camera = NodePath("../MenuCamera")
+pitch_deg = 32.0
+distance = 12.0
 
 [node name="Player" parent="." unique_id=1820987218 instance=ExtResource("3_i1eo7")]
 transform = Transform3D(0.9804433, 0, 0.19680183, 0, 1, 0, -0.19680183, 0, 0.9804433, -1.4097276, 0.22718322, -2.1980965)
